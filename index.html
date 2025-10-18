@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nung Rai Dee</title>
+    <!-- Link to Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Link to Font Awesome for icons -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet">
+    <!-- Link to external CSS file -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Header & Navigation -->
+    <header class="bg-gray-900 shadow-md sticky top-0 z-50">
+        <div class="container mx-auto px-4 py-4 flex justify-between items-center">
+            <a href="index.html" id="home-link-nav" class="text-2xl font-extrabold text-amber-400">Nung Rai Dee</a>
+            <nav class="space-x-4 flex items-center">
+                <a href="#featured-section" class="nav-link text-gray-300 header-link hidden sm:inline">หนังแนะนำ</a>
+                <button id="randomize-btn" class="bg-amber-500 text-gray-900 font-bold py-2 px-4 rounded-full shadow-lg hover:bg-amber-400 transition duration-300">
+                    <i class="fas fa-shuffle mr-1"></i> สุ่มหนังให้ฉัน
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content Area -->
+    <main class="min-h-screen">
+        
+        <!-- ---------------------------------------------------- -->
+        <!-- 1. Main Page (Initially Visible) -->
+        <!-- ---------------------------------------------------- -->
+        <div id="main-page" class="p-6">
+            <section id="hero-section" class="text-center py-20 bg-gray-800 rounded-xl mb-10 shadow-2xl">
+                <h1 class="text-5xl font-extrabold text-white mb-4">ค้นพบหนังใหม่ที่ถูกใจคุณ</h1>
+                <p class="text-gray-400 text-xl mb-8 max-w-2xl mx-auto">ไม่ว่าจะแนวสยองขวัญ ไซไฟ หรือดราม่า เราช่วยคุณหาหนังดูได้ง่าย ๆ</p>
+                <button id="randomize-btn-hero" class="bg-amber-500 text-gray-900 font-bold py-3 px-8 rounded-full text-lg shadow-xl hover:bg-amber-400 transition duration-300">
+                    สุ่มหนังเลย!
+                </button>
+            </section>
+
+            <!-- Genre Filter Section -->
+            <section id="genre-filter-section" class="container mx-auto mb-10">
+                <h2 class="text-3xl font-bold text-white mb-6 border-l-4 border-amber-500 pl-3">หมวดหมู่</h2>
+                <div id="genre-buttons" class="flex flex-wrap gap-3">
+                    <button class="genre-btn bg-gray-700 text-white font-medium py-2 px-4 rounded-full hover:bg-amber-500 hover:text-gray-900 transition duration-200 active-genre" data-genre="all">ทั้งหมด</button>
+                    <button class="genre-btn bg-gray-700 text-white font-medium py-2 px-4 rounded-full hover:bg-amber-500 hover:text-gray-900 transition duration-200" data-genre="สยองขวัญ">สยองขวัญ</button>
+                    <button class="genre-btn bg-gray-700 text-white font-medium py-2 px-4 rounded-full hover:bg-amber-500 hover:text-gray-900 transition duration-200" data-genre="ไซไฟ">ไซไฟ</button>
+                    <button class="genre-btn bg-gray-700 text-white font-medium py-2 px-4 rounded-full hover:bg-amber-500 hover:text-gray-900 transition duration-200" data-genre="อนิเมชั่น">อนิเมชั่น</button>
+                    <button class="genre-btn bg-gray-700 text-white font-medium py-2 px-4 rounded-full hover:bg-amber-500 hover:text-gray-900 transition duration-200" data-genre="ดราม่า">ดราม่า</button>
+                    <!-- NEW GENRES ADDED HERE -->
+                    <button class="genre-btn bg-gray-700 text-white font-medium py-2 px-4 rounded-full hover:bg-amber-500 hover:text-gray-900 transition duration-200" data-genre="ตลก">ตลก</button>
+                    <button class="genre-btn bg-gray-700 text-white font-medium py-2 px-4 rounded-full hover:bg-amber-500 hover:text-gray-900 transition duration-200" data-genre="ซูเปอร์ฮีโร่">ซูเปอร์ฮีโร่</button>
+                    <button class="genre-btn bg-gray-700 text-white font-medium py-2 px-4 rounded-full hover:bg-amber-500 hover:text-gray-900 transition duration-200" data-genre="โรแมนติก">โรแมนติก</button>
+                </div>
+            </section>
+    
+            <section id="featured-section" class="container mx-auto" >
+                <h2 id="section-title" class="text-3xl font-bold text-white mb-8 border-l-4 border-amber-500 pl-3">หนังทั้งหมด</h2>
+                <div id="movies-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+                    <!-- Movie Cards will be injected here by JavaScript -->
+                </div>
+            </section>
+        </div>
+
+        <!-- ---------------------------------------------------- -->
+        <!-- 2. Movie Details Page (Initially Hidden) -->
+        <!-- ---------------------------------------------------- -->
+        <div id="movie-details-page" class="hidden">
+            <!-- Movie details will be dynamically injected here by JavaScript -->
+        </div>
+    </main>
+
+    <!-- ---------------------------------------------------- -->
+    <!-- 3. Randomizer Modal (Initially Hidden) -->
+    <!-- ---------------------------------------------------- -->
+    <div id="movie-modal" class="modal-overlay hidden fixed inset-0 bg-gray-900 bg-opacity-75 flex items-center justify-center opacity-0 z-[100]">
+        <div class="modal-content-area bg-gray-800 rounded-xl p-8 max-w-xl w-11/12 shadow-2xl text-white transform scale-95 transition-all">
+            <div class="flex justify-end">
+                <button id="close-modal-btn" class="text-gray-400 hover:text-white transition">
+                    <i class="fas fa-xmark text-2xl"></i>
+                </button>
+            </div>
+            
+            <div class="text-center">
+                <h3 class="text-3xl font-bold text-amber-400 mb-4">หนังที่สุ่มได้คือ!</h3>
+                
+                <!-- Placeholder Image (using 16:9 ratio for consistency with trailer) -->
+                <img id="modal-movie-img" src="https://placehold.co/500x750/1a202c/FFFFFF?text=Inception" alt="โปสเตอร์หนังที่สุ่ม" class="rounded-lg mb-4 w-full h-auto object-cover border-4 border-gray-700">
+                
+                <h4 id="modal-movie-title" class="text-2xl font-extrabold mb-1">ชื่อหนัง</h4>
+                <p class="text-amber-400 mb-4 text-lg">
+                    <i class="fas fa-star mr-1"></i> <span id="modal-movie-rating">N/A</span>
+                </p>
+
+                <p id="modal-movie-desc" class="text-gray-300 mb-6 line-clamp-3">คำอธิบายสั้นๆ ของหนังที่สุ่มได้</p>
+                
+                <!-- Link to Details Page from Modal -->
+                <button id="modal-movie-link" data-movie-id="" class="bg-amber-500 text-gray-900 font-bold py-3 px-8 rounded-full text-lg shadow-lg hover:bg-amber-400 transition duration-300">
+                    ดูรายละเอียดและตัวอย่าง
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Link to external JavaScript file -->
+    <script src="script.js"></script>
+</body>
+</html>
